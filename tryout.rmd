@@ -1,0 +1,25 @@
+# Simple DNA Sequence Analysis
+set.seed(42)
+
+# Generate random DNA sequence
+nucleotides <- c("A", "T", "G", "C")
+dna_sequence <- sample(nucleotides, 50, replace = TRUE)
+
+# Calculate nucleotide frequencies
+freq_table <- table(dna_sequence)
+print("Nucleotide Frequencies:")
+print(freq_table)
+
+# Calculate GC content (percentage of G and C)
+gc_content <- (freq_table["G"] + freq_table["C"]) / length(dna_sequence) * 100
+print(paste("GC Content: ", round(gc_content, 2), "%"))
+
+# Create a simple sequence string
+sequence_string <- paste(dna_sequence, collapse = "")
+print(paste("DNA Sequence (first 40 bases):", substr(sequence_string, 1, 40)))
+
+# Count k-mers (2-mers in this case)
+kmers <- paste(dna_sequence[-length(dna_sequence)], dna_sequence[-1], sep = "")
+kmer_freq <- table(kmers)
+print("Dinucleotide Frequencies:")
+print(sort(kmer_freq, decreasing = TRUE))
